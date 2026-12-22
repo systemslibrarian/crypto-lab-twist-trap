@@ -9,6 +9,7 @@ import {fromHex,toHex,x25519} from './real/x25519';
 import {checkScalar} from './verify/verify';
 import type {TwistRow} from './attack/twist';
 import type {InvalidRow} from './attack/invalid';
+import {mountTwistTrapChallenge} from './student-challenge';
 
 const root=document.querySelector<HTMLElement>('#exhibit')!;
 root.innerHTML=`
@@ -71,3 +72,16 @@ el('x25519-run').addEventListener('click',()=>{
  const actual=toHex(x25519(s,u)),held=actual===expected;el('x25519-out').className=held?'good':'warn';
  el('x25519-out').textContent=`RFC 7748 §5.2 first full 255-step X25519 ladder: expected ${expected}; computed ${actual}. ${held?'MATCH':'MISMATCH'}. The unit suite also runs the second and 1,000-iteration vectors. No real-curve secret was attacked.`;
 });
+
+const challenge=document.getElementById('challenge');
+if(challenge){
+ mountTwistTrapChallenge(challenge);
+ // Earlier Challenge links in the Crypto Lab catalog used these two names.
+ const openOldLinks=():void=>{
+  if(location.hash!=='#student-adversary'&&location.hash!=='#attack-challenge')return;
+  history.replaceState(null,'',`${location.pathname}${location.search}#challenge`);
+  challenge.scrollIntoView({block:'start'});
+ };
+ openOldLinks();
+ window.addEventListener('hashchange',openOldLinks);
+}

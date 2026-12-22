@@ -34,3 +34,54 @@ html{background-color:var(--background);color:var(--text)}body{margin:0;backgrou
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+#app > .challenge-callout { margin: 0 0 1.2rem; background: var(--surface); }
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: #101923;
+  --student-bg: var(--background);
+  --student-bg-raised: #07121b;
+  --student-surface: var(--surface);
+  --student-surface-2: #172532;
+  --student-surface-3: #22303d;
+  --student-border: var(--border);
+  --student-border-strong: #7f9ab0;
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: #172532;
+  --student-ok: var(--good);
+  --student-ok-bg: #12261d;
+  --student-ok-ink: var(--good);
+  --student-warning: #e4c36b;
+  --student-warning-bg: #2b2414;
+  --student-alarm: var(--alarm);
+  --student-alarm-bg: #2d1a1d;
+  --student-alarm-ink: var(--alarm);
+  --student-display: system-ui, sans-serif;
+  /* The same box and width as the exhibits above. */
+  box-sizing: border-box;
+  width: min(1160px, calc(100% - 2rem));
+  margin: 0 auto 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  scroll-margin-top: 5rem;
+}
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+/* This lab's accessibility test asks axe to decide every contrast check. Axe cannot decide text on a
+   gradient, or text that is only a symbol. So the menu draws its arrow without a gradient, and the two
+   result icons are hidden. The words next to each icon say the same. */
+#challenge #student-exercise { background-image: none; }
+#challenge .field:has(> #student-exercise) { position: relative; }
+#challenge .field:has(> #student-exercise)::after { content: ""; position: absolute; pointer-events: none; right: 14px; top: 36px; width: 7px; height: 7px; border-right: 2px solid var(--text-dim); border-bottom: 2px solid var(--text-dim); transform: rotate(45deg); }
+#challenge .student-result-icon { display: none; }

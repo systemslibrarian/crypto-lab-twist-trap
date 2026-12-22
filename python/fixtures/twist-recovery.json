@@ -1,0 +1,77 @@
+{
+  "source": "X25519 vectors: RFC 7748 section 5.2 (published). Toy curve: p = 2^61 - 1, A = 1206, q and the x-coordinate g of G as defined by the lab.",
+  "computed_with": "sympy 1.14 (isprime, factorint, sqrt_mod) and a separate short-Weierstrass affine double-and-add script with y-coordinates. It imports neither the lab nor the kit and uses no x-only ladder. The curve order is the only multiple of q in the Hasse interval.",
+  "p": "2305843009213693951",
+  "A": 1206,
+  "q": "576460752063358913",
+  "g": "2070064602348809406",
+  "curve_order": "2305843008253435652",
+  "twist_order": "2305843010173952252",
+  "twist_factors": [
+    4,
+    109,
+    35851,
+    83357,
+    1769701
+  ],
+  "alpha": "314159265358979323",
+  "public": "2226446126175366924",
+  "accepted_scalars": [
+    "314159265358979323",
+    "262301486704379590"
+  ],
+  "twist_points": [
+    {
+      "order": 4,
+      "start": 4,
+      "u": "1",
+      "answer": "1",
+      "alpha_mod_order": 3
+    },
+    {
+      "order": 109,
+      "start": 4,
+      "u": "554899907413664980",
+      "answer": "2107537350749836689",
+      "alpha_mod_order": 60
+    },
+    {
+      "order": 35851,
+      "start": 4,
+      "u": "441500632898264234",
+      "answer": "1622275680879766368",
+      "alpha_mod_order": 3459
+    },
+    {
+      "order": 83357,
+      "start": 4,
+      "u": "300941522906979150",
+      "answer": "2018211307659991786",
+      "alpha_mod_order": 2896
+    },
+    {
+      "order": 1769701,
+      "start": 4,
+      "u": "349438616296778077",
+      "answer": "2073156002135724402",
+      "alpha_mod_order": 1170624
+    }
+  ],
+  "alpha_multiple_of_4": "314159265358979320",
+  "curve_point_order_4": {
+    "u": "2305843009213693950",
+    "answer": "2305843009213693950"
+  },
+  "rfc7748": [
+    {
+      "scalar": "a546e36bf0527c9d3b16154b82465edd62144c0ac1fc5a18506a2244ba449ac4",
+      "u": "e6db6867583030db3594c1a424b15f7c726624ec26b3353b10a903a6d0ab1c4c",
+      "output": "c3da55379de9c6908e94ea4df28d084f32eccf03491c71f754b4075577a28552"
+    },
+    {
+      "scalar": "4b66e9d4d1b4673c5ad22691957d6af5c11b6421e0ea01d42ca4169e7918ba0d",
+      "u": "e5210f12786811d3f4b7959d0538ae2c31dbe7106fc03c3efc4cd549c715a493",
+      "output": "95cbde9476e8907d7aade45cb4b873f88b595a68799fa152e6f8f7647aac7957"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "recordedAt": "2026-12-22T19:03:13.314Z",
+  "testFile": "src/challenge/twist-recovery.test.ts",
+  "sourceSha256": "2e53968fe1a443c15fa39ae9d9c9f7455b540eb7fa0a4ee231f8c445a2d2b952",
+  "baselineArtifactSha256": "c766c55cd6f3bce212114a92ed65c231f89ca4eb656e186fe3eec141340213d9",
+  "restoredArtifactSha256": "c766c55cd6f3bce212114a92ed65c231f89ca4eb656e186fe3eec141340213d9",
+  "mutations": [
+    {
+      "name": "zero counts as in range",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "6b1d8b395e1e742fb971724e004458043cb2bbcb2132b00a8450c7907b54b934",
+      "failedTest": "needs a scalar from 1 to q − 1 and the matching public key, each on its own"
+    },
+    {
+      "name": "q and larger count as in range",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "5e874edf5aacd607a8a7d685aca1bb1a1f4df08cd813f0dbab2d99b2b7c101b2",
+      "failedTest": "needs a scalar from 1 to q − 1 and the matching public key, each on its own"
+    },
+    {
+      "name": "the public key is not compared",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "f93e98bdfd3952f382723ba99b8fefc81d95ac1f19da0e01e198fd68e41945de",
+      "failedTest": "needs a scalar from 1 to q − 1 and the matching public key, each on its own"
+    },
+    {
+      "name": "the range is dropped from the win",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "aaa73cda334ac4d80763313ecef33cfde0480146383888d1a54face2ece502b8",
+      "failedTest": "needs a scalar from 1 to q − 1 and the matching public key, each on its own"
+    },
+    {
+      "name": "the public key is dropped from the win",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "a6b28ec90f49d41ddf345d24d09c6415207bd7678ee941d2d05b4d5c0554e186",
+      "failedTest": "needs a scalar from 1 to q − 1 and the matching public key, each on its own"
+    },
+    {
+      "name": "the open service validates",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "52648b9c889ca85e331f3729629c558c03e9242eada0cf8f7bdc2246d308ee67",
+      "failedTest": "is won by the twist attack in fresh games and lost without the largest factor"
+    },
+    {
+      "name": "the checked service does not validate",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "dffad9053401f38a6de986cbb4ae5a867c347c1bcb3b06961ed6b2f05b219dad",
+      "failedTest": "refuses the first twist point when validation is on and ends the game"
+    },
+    {
+      "name": "the refusal keeps the lab’s short message",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "495fe1c3c11600274d4eccc1ed0d1b0d9f8c92081707ed2394917b946b36254d",
+      "failedTest": "refuses the first twist point when validation is on and ends the game"
+    },
+    {
+      "name": "the point at infinity is sent as 0",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "f765ca456aa5c23b71adf323154ad03025f0c099b2969c415b6e10720c148f51",
+      "failedTest": "reproduces the independent fixture and the RFC 7748 vectors with the lab’s own functions"
+    },
+    {
+      "name": "the checked service sends the point at infinity as 0",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "c1c01b629910c576c5e0a8c4f63ee521ceec4cd9063bc9d6e7cfeff495edd257",
+      "failedTest": "reproduces the independent fixture and the RFC 7748 vectors with the lab’s own functions"
+    },
+    {
+      "name": "query is free",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "cfbbcdf875a0a543efbe897d4e9e7f1ae667c5f3e2a165380f0583e512e1c5f7",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "query_checked is free",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "170f88707b3552c978e80b2d21f2f9fd7de1a94a74f4c0037a86f6cc4e7edba6",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "small_log uses the counted budget",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "207c23887742518964373cb5a05064642b36c274774cf09fa0aeab27800b0adc",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "info uses the counted budget",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "a3673f54807fc822136295fad05cf6887aff2ae6b3d7798779bc8d91eb22a8c8",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "small_log returns either sign",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "25cadc61d575d0eb76122cf58d55ee6617a7758936d70404103db6ab2132fd85",
+      "failedTest": "reproduces the independent fixture and the RFC 7748 vectors with the lab’s own functions"
+    },
+    {
+      "name": "small_log gives no 0 for the point at infinity",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "be755e1580ede7d187435192f9365af0bccfb3ea2c6a1a0c80b17b9ab296d860",
+      "failedTest": "reproduces the independent fixture and the RFC 7748 vectors with the lab’s own functions"
+    },
+    {
+      "name": "small_log lifts every point to the twist",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "923482d856ae3cbb04615250d8621fe6608e4aca0b049e2fd756335b1c9fcaf6",
+      "failedTest": "reproduces the independent fixture and the RFC 7748 vectors with the lab’s own functions"
+    },
+    {
+      "name": "small_log accepts a point of smaller order",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "c7dff3c190fb19cc19be599f80344437c73987f8ab7f1cf15c7421e9696ce413",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "small_log answers 0 for a point on the other curve",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "cb163a781edc8cb9a4b7e56e315bb7540fce5960a925fbf2b78f1b4393c54b62",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "small_log answers 0 for a point outside the subgroup",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "65b6b002263db1c1a4eb67ddc952f0bce66a8371bb95286750a3174b65c9ad75",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "small_log does not check x",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "7e749469b7d5a9be7511cac1326570ab8374e96434bbd42f5d9b277c746133e1",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "small_log misses a repeated prime factor of the order",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "62f49d71aa387f3f0a8e18c62d1a03bdea836d99c56bfc3dc76b833f4a2b5699",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "small_log accepts orders above the limit",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "659af39c88ec4c91a409cd70166b315a92e66ed7fec05245272e17d83b76301f",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "small_log accepts order 1",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "ca70b8f52104d17c761448aa4253349d1590b0c1f48c61570d755f99d7054810",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "small_log accepts a fractional order",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "f7f2085f7a1e15f6836342f7d5b466db3dc1fd605ac2eb1579b03e05f9b738cd",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "small_log accepts two values",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "353e93e6931804109b119ca14566129433e58ca25ab50bc1a3e076c0ad8cf9f5",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "more counted calls than the page says",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "b35a1ce2b02fb16e20c421e13430286cc9c1cdfef6519a28fa951d4296dc04b9",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "the counted budget is not enforced",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "95f6469a8b4cbe76bd43a3419754adf0071a86b57c8c77d53959d8db1fd21664",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "0b1d1227021640f5206ad5b4945906c38276c25173ff5376d9e66757bb818f84",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "the free limit is not enforced",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "f202d15ef5d1873c24d2870ca826b365ca47fad41b5892028e559349847207d8",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "a larger small_log limit than the page says",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "70db52d4555db938f1dd4b1d6a4d598d7dd57e1b2a0ff757558712c0f6c85e07",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "another answer size",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "f2d8f526b7f894280e2506674542d6fe373f1de6fa1b5163084aca273496ea0c",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "the answer is read with the least significant byte first",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "82618f599fac689414df7860b7ed00ea66a818b0c5b56435b44a34cd4d05fe8e",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "an answer of any length is read",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "5298f58f637cdaa71fb0c0deed3620901d2316cd72eb9ee6efd9d002bab1ab6e",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "a number is accepted as the answer",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "71c1eece7a87566362969928e84febebb2217f36e9e456def95931260f250649",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "text is accepted as the answer",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "8ae001c901be44d6b8a722b6d0d06b47bd99ab93972e9aaaa2f18c78a3cc203f",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "a coordinate may have 20 digits",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "abc40056872e669429bab94c164a7d6691cbe697e0268c86e3ad80be92205a0f",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "a coordinate equal to p is passed on",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "9a65525d03774a808dfa6a9317e0183bf3d7eab355001f38c103465c69d2c48a",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "b4f368e4bd51c36bd697021b9e7c7aed0ebab23623afbb4295aed69d6996d18e",
+      "failedTest": "stops the game on a wrong return type, wrong arguments and too many calls"
+    },
+    {
+      "name": "every game has the same secret",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "d7f6f6dfcd7b549dd3bc4704a71aab22fecfee3d87bfdbfaf04dac61daf94553",
+      "failedTest": "draws a new secret for every game"
+    },
+    {
+      "name": "info() discloses another public key",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "6b1456edc29d626d2e33cecf0f712ba57b8fa13601d0011b62277d595509fa06",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "info() discloses another prime",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "dad0029bca8113a5b25d63893cf2b40f86d4f9cd97cbce5dd1ac276ac2f8f4ed",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "info() discloses another A",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "90d7ac1168bda47b4bfffbc9e3eab3f26bc6b18d1791d27deab1fa08fa832e94",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "info() discloses another q",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "d9fad9a1bc313c3028cbd2e48797f54165f64a1e86f8786da1b016c254e8e0f3",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "info() discloses another g",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "7e22468cc97ceed67e0b8389313c19e711369154e56bc81de5678beb95989506",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "info() discloses another curve order",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "1bbda70dba223bb886fa42e68f24cc18753eed6b52b4511812e3db283bb090e7",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "info() discloses another twist order",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "e6716727af93cfba71fbcbff63c993caea9a7aa0f682b2f7bd26156a03f609f1",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "info() leaves out a factor",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "3dbbf7cdefba670a7a75de412ef1550f24128e2babdf96ba924b6966a547605f",
+      "failedTest": "pins the budget, the free calls, the answer size and what info() discloses"
+    },
+    {
+      "name": "validation is not asked about the points",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "ef7fb70aadc6648139a08f1acac36069efc1bfebb2964598c08ab0c217371fb3",
+      "failedTest": "records the secret, the answer and how many points validation refuses"
+    },
+    {
+      "name": "points sent to query_checked count as sent to query",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "14fe310a278ea86275359725c0ec91c90ee5f026af88c18e21e22a1b44c6577b",
+      "failedTest": "records the secret, the answer and how many points validation refuses"
+    },
+    {
+      "name": "every query counts twice",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "758efa0c787e42d0f6d7e92f1e83478590916e13c210a2328277fb7d8eb475f6",
+      "failedTest": "records the secret, the answer and how many points validation refuses"
+    },
+    {
+      "name": "a returned 0 gets the general message",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "b1a6e95849e1980aaecc76624e4e0fb53b2aa301de184bed7778263aaa3f84db",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "q − α is called α",
+      "file": "src/challenge/twist-recovery.ts",
+      "artifactSha256": "309236828cb0cf13778e23f545bad1a5e0f74a5112b8613b91757179c3145632",
+      "failedTest": "names the first thing that went wrong in plain words"
+    }
+  ],
+  "allKilled": true
+}

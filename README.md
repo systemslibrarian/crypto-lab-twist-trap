@@ -2,7 +2,7 @@
 
 ## What It Is
 
-Implements a 61-bit toy Montgomery ladder and affine short-Weierstrass arithmetic. Two static chosen-point services demonstrate five-query quadratic-twist and invalid-curve secret recovery; both input-validation toggles default ON. A separate verifier checks a recovered scalar against Bob’s public key. Not production crypto — a teaching demo. All material is generated in memory; this static site has no account, backend or key storage.
+Implements a 61-bit toy Montgomery ladder and affine short-Weierstrass arithmetic. Two static chosen-point services demonstrate five-query quadratic-twist and invalid-curve secret recovery; both input-validation toggles default ON. A separate verifier checks a recovered scalar against Bob’s public key. A Python Challenge lets students write the twist attack themselves and measure how often it recovers the secret scalar, with validation off and on. Not production crypto — a teaching demo. All material is generated in memory; this static site has no account, backend or key storage.
 
 ## Exhibits
 
@@ -11,6 +11,7 @@ Implements a 61-bit toy Montgomery ladder and affine short-Weierstrass arithmeti
 3. Switch off full-coordinate validation, send five points from alternate b′ curves and recover the full scalar.
 4. Send an on-curve order-four point that passes the curve check, then remove the leak by clamping to a multiple of four.
 5. Compute twist orders from published real-curve p and n values, and run RFC 7748 X25519 vectors through the lab’s own ladder.
+6. Challenge: write the twist attack in Python, recover the service’s secret scalar from five chosen points, and see the validating service stop the same program.
 
 ## When to Use It
 
@@ -19,6 +20,45 @@ Use this to study the exact mechanism and its failure boundary. Do not use the t
 ## Live Demo
 
 [Open Twist Trap](https://systemslibrarian.github.io/crypto-lab-twist-trap/) to drive the exhibits. The build uses Vite's `/crypto-lab-twist-trap/` base for GitHub Pages.
+
+## Challenge: Recover the Secret Scalar from Twist Points
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-twist-trap/#challenge) lets
+students write and run Python in the page. It has one exercise, at advanced level.
+
+| What the program receives | What it must return |
+| --- | --- |
+| p, A, q, the x-coordinate g of G, the public key x(α·G), the twist order and its factors 4 · 109 · 35851 · 83357 · 1769701 | the secret scalar as 8 bytes, most significant byte first |
+
+The program has four oracle methods. `query(u)` is the x-only service with validation off: it
+returns x(α·U) for any canonical u, also for a point on the twist. `query_checked(u)` is the same
+service with validation on: a point that is not on E ends the game as an error. Together they allow
+8 points per game. `info()` and `small_log(u, x, order)` are free, up to 16 calls together;
+`small_log` runs the lab's baby-step giant-step code on a point of exactly the given order (at most
+2,000,000) and returns the smallest k with x(k·U) = x, or `None` when there is no such k.
+
+Every game draws a new α from 1 to q − 1. A game is won only when both of these are true:
+
+1. The returned scalar s is from 1 to q − 1.
+2. The lab's x-only ladder gives x(s·G) equal to the service's public key.
+
+Both α and q − α pass, because (q − α)·G is the negative of α·G and has the same x-coordinate;
+Exhibit 2 accepts them in the same way. The worked solution sends five twist points, takes the five small logs, keeps
+both signs of each and joins them with the Chinese remainder theorem. It wins every game. The
+starter returns 1 and wins about 3.5 games in 10^18. Without the factor 1769701 the CRT modulus is
+about 1.3 · 10^12, far below q. That control finds α only when α itself is smaller than this
+modulus, so it wins about 2.3 games in a million. The same worked
+program sent to `query_checked` is refused at its first point. An exception, a wrong return type
+or a timeout stops the run as an error and is never counted as a win. The result is about this
+61-bit toy curve, not about X25519, whose twist order is 4 times a large prime.
+
+The services are the lab's own `XService` in `src/service/xonly.ts`. The rules of the game are in
+`src/challenge/twist-recovery.ts`. Python runs in the browser with Pyodide, which is served from
+this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `twist-trap-python-kit.zip`, which plays the same game on
+your own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -42,14 +82,19 @@ npm run dev
 ## Build & Verify
 
 ```sh
-npm test
-npm run build
+npm test                          # unit tests and the Python kit tests
+npm run build                     # type check and production build
 npx playwright install chromium
-npm run test:a11y
-npm run test:mutations
+npm run test:a11y                 # browser, accessibility and Challenge tests on that build
+npm run test:mutations            # the lab's own source patches
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
 
-8 unit tests prove toy group/factor facts, exact-order points, both end-to-end recovery paths, cofactor behavior, both RFC 7748 scalar vectors and the 1,000-iteration vector. The replayable mutation harness contains 4 concrete source patches. Each run first passes its named baseline test, requires a non-empty diff, a successful build and changed JavaScript bundle hash, then requires the owning test to fail and restores the original hash. The Playwright suite scans reachable desktop and mobile states for WCAG 2.1 A/AA issues and independently rederives displayed claims. GitHub Actions runs unit tests, production build and browser gate before deploying; it also gates Dependabot pull requests, groups minor/patch npm updates and dispatches a deploy after an automated merge.
+18 unit tests. 8 prove toy group/factor facts, exact-order points, both end-to-end recovery paths, cofactor behavior, both RFC 7748 scalar vectors and the 1,000-iteration vector. 10 check the rules of the Challenge, including the two RFC 7748 section 5.2 vectors run through the lab's ladder. 13 more tests check the Python kit, which has its own separate Python version of the service and of the small logarithm. `python/fixtures/twist-recovery.json` holds the values that the page and the kit must both reproduce; they were computed with sympy and a separate short-Weierstrass script, not with this lab's code.
+
+The replayable mutation harness contains 4 concrete source patches. Each run first passes its named baseline test, requires a non-empty diff, a successful build and changed JavaScript bundle hash, then requires the owning test to fail and restores the original hash. A second harness applies 53 deliberate mistakes to the rules of the Challenge, one at a time; each changes the production build and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
+
+The Playwright suite (17 browser tests) scans reachable desktop and mobile states for WCAG 2.1 A/AA issues, independently rederives displayed claims, and runs real Python in the Challenge panel. GitHub Actions runs unit tests, production build and browser gate before deploying; it also gates Dependabot pull requests, groups minor/patch npm updates and dispatches a deploy after an automated merge.
 
 ## Performance
 
