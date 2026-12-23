@@ -53,7 +53,7 @@
     "doi": "10.1007/978-3-319-24174-6_21",
     "catalogId": "CL19099",
     "checkedUtc": "2026-12-23",
-    "note": "Found the point-membership check missing in widely used libraries, among them Oracle's Java TLS provider and Bouncy Castle, and extracted a TLS server's long-term private key through it: the deployed form of Exhibit 3 with validation OFF."
+    "note": "Finds the point-membership check missing in widely used libraries, among them the ECC code of Oracle's Java and of Bouncy Castle, and describes an attack that extracts the long-term private key of a TLS server built on such a library: the deployed form of Exhibit 3 with validation OFF."
   },
   {
     "doi": "10.6028/nist.sp.800-186",
