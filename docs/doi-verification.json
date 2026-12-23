@@ -27,6 +27,131 @@
       "catalogRowAtCheck": 44026,
       "editionNote": "Cites the February 2023 final publication. The publisher lists potential future corrections in a December 2026 planning note; this check records bibliographic metadata, not an errata or security review.",
       "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023."
+    },
+    {
+      "doi": "10.1007/11745853_14",
+      "title": "Curve25519: New Diffie-Hellman Speed Records",
+      "authors": [
+        "Daniel J. Bernstein"
+      ],
+      "year": 2006,
+      "publisher": "Springer",
+      "venue": "Public Key Cryptography – PKC 2006",
+      "pages": "207-228",
+      "catalogId": "CL10186",
+      "citation": "Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. Public Key Cryptography – PKC 2006, pp. 207–228, 2006.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11745853_14",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note claims no more than the title and points to the lab's own text.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.17487/RFC7748",
+      "title": "Elliptic Curves for Security",
+      "authors": [
+        "Adam Langley",
+        "Mike Hamburg",
+        "Sean Turner"
+      ],
+      "year": 2016,
+      "publisher": "RFC Editor",
+      "venue": "RFC 7748",
+      "catalogId": "CL18696",
+      "citation": "Adam Langley, Mike Hamburg, Sean Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/rfc7748",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row; the abstract says the memo specifies two elliptic curves over prime fields.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/bfb0052240",
+      "title": "A Key Recovery Attack on Discrete Log-based Schemes Using a Prime Order Subgroup",
+      "authors": [
+        "Chae Hoon Lim",
+        "Pil Joong Lee"
+      ],
+      "year": 1997,
+      "publisher": "Springer",
+      "venue": "Advances in Cryptology – CRYPTO 1997, LNCS 1294",
+      "pages": "249-263",
+      "catalogId": "CL16142",
+      "citation": "Chae Hoon Lim, Pil Joong Lee. A Key Recovery Attack on Discrete Log-based Schemes Using a Prime Order Subgroup. Advances in Cryptology – CRYPTO 1997, LNCS 1294, pp. 249–263, 1997.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0052240",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper or for its second record without a DOI, so the note claims no more than the title and points to the lab's own text.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-44598-6_8",
+      "title": "Differential Fault Attacks on Elliptic Curve Cryptosystems",
+      "authors": [
+        "Ingrid Biehl",
+        "Bernd Meyer",
+        "Volker Müller"
+      ],
+      "year": 2000,
+      "publisher": "Springer",
+      "venue": "Advances in Cryptology – CRYPTO 2000",
+      "pages": "131-146",
+      "catalogId": "CL14501",
+      "citation": "Ingrid Biehl, Bernd Meyer, Volker Müller. Differential Fault Attacks on Elliptic Curve Cryptosystems. Advances in Cryptology – CRYPTO 2000, pp. 131–146, 2000.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-44598-6_8",
+      "catalogIdentityStatus": "DOI, title and venue matched the Master Catalog row, which has no year or authors; the year 2000 and the authors are OpenAlex's (it lists the second author as Bernd E. Meyer). OpenAlex has no abstract, so the note claims no more than the title and points to the lab's own text.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-36288-6_16",
+      "title": "Validation of Elliptic Curve Public Keys",
+      "authors": [
+        "Adrian Antipa",
+        "Daniel R. L. Brown",
+        "Alfred Menezes",
+        "René Struik",
+        "Scott A. Vanstone"
+      ],
+      "year": 2003,
+      "publisher": "Springer",
+      "venue": "Public Key Cryptography – PKC 2003",
+      "pages": "211-223",
+      "catalogId": "CL16559",
+      "citation": "Adrian Antipa, Daniel R. L. Brown, Alfred Menezes, René Struik, Scott A. Vanstone. Validation of Elliptic Curve Public Keys. Public Key Cryptography – PKC 2003, pp. 211–223, 2003.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-36288-6_16",
+      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row. OpenAlex dates the proceedings volume 2002, the Master Catalog and the conference 2003; the citation keeps the conference year. OpenAlex has no abstract, so the note claims no more than the title and points to the lab's own text.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/FDTC.2008.15",
+      "title": "Fault Attack on Elliptic Curve Montgomery Ladder Implementation",
+      "authors": [
+        "Pierre-Alain Fouque",
+        "Reynald Lercier",
+        "Denis Réal",
+        "Frédéric Valette"
+      ],
+      "year": 2008,
+      "publisher": "IEEE",
+      "venue": "Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC 2008)",
+      "pages": "92-98",
+      "catalogId": null,
+      "citation": "Pierre-Alain Fouque, Reynald Lercier, Denis Réal, Frédéric Valette. Fault Attack on Elliptic Curve Montgomery Ladder Implementation. Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC 2008), IEEE, pp. 92–98, 2008.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/fdtc.2008.15",
+      "catalogIdentityStatus": "Not in the Master Catalog. Title, year, authors and pages are OpenAlex's; the note follows its abstract.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-319-24174-6_21",
+      "title": "Practical Invalid Curve Attacks on TLS-ECDH",
+      "authors": [
+        "Tibor Jager",
+        "Jörg Schwenk",
+        "Juraj Somorovsky"
+      ],
+      "year": 2015,
+      "publisher": "Springer",
+      "venue": "Computer Security – ESORICS 2015",
+      "pages": "407-425",
+      "catalogId": "CL19099",
+      "citation": "Tibor Jager, Jörg Schwenk, Juraj Somorovsky. Practical Invalid Curve Attacks on TLS-ECDH. Computer Security – ESORICS 2015, pp. 407–425, 2015.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-24174-6_21",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row; the note follows the OpenAlex abstract.",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

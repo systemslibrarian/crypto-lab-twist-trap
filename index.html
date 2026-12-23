@@ -142,13 +142,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Original Curve25519 paper.</strong> Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. Public Key Cryptography – PKC 2006, pp. 207–228, 2006. <a href="https://doi.org/10.1007/11745853_14" target="_blank" rel="noopener noreferrer">doi:10.1007/11745853_14</a>. The paper that introduced Curve25519 and its Diffie–Hellman function, the curve whose twist order Exhibit 5 computes from published values; read it with RFC 7748 below, which fixes the X25519 function that Exhibit 5 runs through this lab&#39;s ladder.</li>
+      <li><strong>X25519 specification.</strong> Adam Langley, Mike Hamburg, Sean Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. Specifies the two curves and the X25519 function whose x-only Montgomery ladder Exhibits 1 and 5 follow; Exhibit 5 and the unit tests run its section 5.2 test vectors through this lab&#39;s own ladder.</li>
+      <li><strong>Small-subgroup key recovery.</strong> Chae Hoon Lim, Pil Joong Lee. A Key Recovery Attack on Discrete Log-based Schemes Using a Prime Order Subgroup. Advances in Cryptology – CRYPTO 1997, LNCS 1294, pp. 249–263, 1997. <a href="https://doi.org/10.1007/bfb0052240" target="_blank" rel="noopener noreferrer">doi:10.1007/bfb0052240</a>. A key-recovery attack on discrete-log schemes that work in a prime-order subgroup, the setting of this lab&#39;s service; Exhibit 4 shows an on-curve point outside the order-q subgroup that still leaks the secret modulo 4.</li>
+      <li><strong>Differential fault attacks on elliptic curves.</strong> Ingrid Biehl, Bernd Meyer, Volker Müller. Differential Fault Attacks on Elliptic Curve Cryptosystems. Advances in Cryptology – CRYPTO 2000, pp. 131–146, 2000. <a href="https://doi.org/10.1007/3-540-44598-6_8" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44598-6_8</a>. Fault attacks on elliptic-curve cryptosystems, the fault-injection route that Exhibit 3 names as the original way onto other curves; the exhibit replaces the fault with a service that skips its full point check.</li>
+      <li><strong>Validating elliptic-curve public keys.</strong> Adrian Antipa, Daniel R. L. Brown, Alfred Menezes, René Struik, Scott A. Vanstone. Validation of Elliptic Curve Public Keys. Public Key Cryptography – PKC 2003, pp. 211–223, 2003. <a href="https://doi.org/10.1007/3-540-36288-6_16" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-36288-6_16</a>. On validating elliptic-curve public keys, the check that the ON setting of Exhibits 2 and 3 makes before every scalar multiplication; switching it OFF is what lets the five chosen points through.</li>
+      <li><strong>Twist attack on the x-only Montgomery ladder.</strong> Pierre-Alain Fouque, Reynald Lercier, Denis Réal, Frédéric Valette. Fault Attack on Elliptic Curve Montgomery Ladder Implementation. Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC 2008), IEEE, pp. 92–98, 2008. <a href="https://doi.org/10.1109/FDTC.2008.15" target="_blank" rel="noopener noreferrer">doi:10.1109/FDTC.2008.15</a>. Shows that a Montgomery ladder that does not use the y-coordinate can be made to compute on the curve&#39;s twist, and recovers the full secret with one or two faults; Exhibit 2 and the Challenge run the same twist idea with chosen points instead of faults.</li>
+      <li><strong>Invalid-curve attacks on TLS libraries.</strong> Tibor Jager, Jörg Schwenk, Juraj Somorovsky. Practical Invalid Curve Attacks on TLS-ECDH. Computer Security – ESORICS 2015, pp. 407–425, 2015. <a href="https://doi.org/10.1007/978-3-319-24174-6_21" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-24174-6_21</a>. Found the point-membership check missing in widely used libraries, among them Oracle&#39;s Java TLS provider and Bouncy Castle, and extracted a TLS server&#39;s long-term private key through it: the deployed form of Exhibit 3 with validation OFF.</li>
       <li><strong>Curve domain parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. <a href="https://doi.org/10.6028/nist.sp.800-186" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.sp.800-186</a>. The published curve-domain-parameter reference for comparison with the teaching models.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/">Point Arithmetic</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-log-forge/">Log Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-curve-lens/">Curve Lens</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">Key Exchange</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-weak-curves/">Weak Curves</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
 <script type="module" src="/src/main.ts"></script>

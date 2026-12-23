@@ -1,0 +1,7 @@
+[
+  { "id": "ec-point-arithmetic", "title": "Point Arithmetic" },
+  { "id": "log-forge", "title": "Log Forge" },
+  { "id": "curve-lens", "title": "Curve Lens" },
+  { "id": "key-exchange", "title": "Key Exchange" },
+  { "id": "weak-curves", "title": "Weak Curves" }
+]

@@ -1,5 +1,61 @@
 [
   {
+    "label": "Original Curve25519 paper",
+    "citation": "Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. Public Key Cryptography – PKC 2006, pp. 207–228, 2006.",
+    "doi": "10.1007/11745853_14",
+    "catalogId": "CL10186",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that introduced Curve25519 and its Diffie–Hellman function, the curve whose twist order Exhibit 5 computes from published values; read it with RFC 7748 below, which fixes the X25519 function that Exhibit 5 runs through this lab's ladder."
+  },
+  {
+    "label": "X25519 specification",
+    "citation": "Adam Langley, Mike Hamburg, Sean Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+    "doi": "10.17487/RFC7748",
+    "catalogId": "CL18696",
+    "checkedUtc": "2026-12-23",
+    "note": "Specifies the two curves and the X25519 function whose x-only Montgomery ladder Exhibits 1 and 5 follow; Exhibit 5 and the unit tests run its section 5.2 test vectors through this lab's own ladder."
+  },
+  {
+    "label": "Small-subgroup key recovery",
+    "citation": "Chae Hoon Lim, Pil Joong Lee. A Key Recovery Attack on Discrete Log-based Schemes Using a Prime Order Subgroup. Advances in Cryptology – CRYPTO 1997, LNCS 1294, pp. 249–263, 1997.",
+    "doi": "10.1007/bfb0052240",
+    "catalogId": "CL16142",
+    "checkedUtc": "2026-12-23",
+    "note": "A key-recovery attack on discrete-log schemes that work in a prime-order subgroup, the setting of this lab's service; Exhibit 4 shows an on-curve point outside the order-q subgroup that still leaks the secret modulo 4."
+  },
+  {
+    "label": "Differential fault attacks on elliptic curves",
+    "citation": "Ingrid Biehl, Bernd Meyer, Volker Müller. Differential Fault Attacks on Elliptic Curve Cryptosystems. Advances in Cryptology – CRYPTO 2000, pp. 131–146, 2000.",
+    "doi": "10.1007/3-540-44598-6_8",
+    "catalogId": "CL14501",
+    "checkedUtc": "2026-12-23",
+    "note": "Fault attacks on elliptic-curve cryptosystems, the fault-injection route that Exhibit 3 names as the original way onto other curves; the exhibit replaces the fault with a service that skips its full point check."
+  },
+  {
+    "label": "Validating elliptic-curve public keys",
+    "citation": "Adrian Antipa, Daniel R. L. Brown, Alfred Menezes, René Struik, Scott A. Vanstone. Validation of Elliptic Curve Public Keys. Public Key Cryptography – PKC 2003, pp. 211–223, 2003.",
+    "doi": "10.1007/3-540-36288-6_16",
+    "catalogId": "CL16559",
+    "checkedUtc": "2026-12-23",
+    "note": "On validating elliptic-curve public keys, the check that the ON setting of Exhibits 2 and 3 makes before every scalar multiplication; switching it OFF is what lets the five chosen points through."
+  },
+  {
+    "label": "Twist attack on the x-only Montgomery ladder",
+    "citation": "Pierre-Alain Fouque, Reynald Lercier, Denis Réal, Frédéric Valette. Fault Attack on Elliptic Curve Montgomery Ladder Implementation. Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC 2008), IEEE, pp. 92–98, 2008.",
+    "doi": "10.1109/FDTC.2008.15",
+    "catalogId": null,
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that a Montgomery ladder that does not use the y-coordinate can be made to compute on the curve's twist, and recovers the full secret with one or two faults; Exhibit 2 and the Challenge run the same twist idea with chosen points instead of faults."
+  },
+  {
+    "label": "Invalid-curve attacks on TLS libraries",
+    "citation": "Tibor Jager, Jörg Schwenk, Juraj Somorovsky. Practical Invalid Curve Attacks on TLS-ECDH. Computer Security – ESORICS 2015, pp. 407–425, 2015.",
+    "doi": "10.1007/978-3-319-24174-6_21",
+    "catalogId": "CL19099",
+    "checkedUtc": "2026-12-23",
+    "note": "Found the point-membership check missing in widely used libraries, among them Oracle's Java TLS provider and Bouncy Castle, and extracted a TLS server's long-term private key through it: the deployed form of Exhibit 3 with validation OFF."
+  },
+  {
     "doi": "10.6028/nist.sp.800-186",
     "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
     "catalogId": "CL18993",

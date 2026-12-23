@@ -75,10 +75,6 @@ npm ci
 npm run dev
 ```
 
-## Related Demos
-
-[Point Arithmetic](https://github.com/systemslibrarian/crypto-lab-ec-point-arithmetic) · [Log Forge](https://github.com/systemslibrarian/crypto-lab-log-forge) · [Curve Lens](https://github.com/systemslibrarian/crypto-lab-curve-lens) · [Key Exchange](https://github.com/systemslibrarian/crypto-lab-key-exchange)
-
 ## Build & Verify
 
 ```sh
@@ -107,18 +103,39 @@ All runs are local to the browser. Work figures shown in the page are either act
 - [SEC 2 v2.0](https://www.secg.org/sec2-v2.pdf)
 - [SafeCurves twist security](https://safecurves.cr.yp.to/twist.html)
 
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original Curve25519 paper.** Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. Public Key Cryptography – PKC 2006, pp. 207–228, 2006. [doi:10.1007/11745853_14](https://doi.org/10.1007/11745853_14). The paper that introduced Curve25519 and its Diffie–Hellman function, the curve whose twist order Exhibit 5 computes from published values; read it with RFC 7748 below, which fixes the X25519 function that Exhibit 5 runs through this lab's ladder.
+- **X25519 specification.** Adam Langley, Mike Hamburg, Sean Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). Specifies the two curves and the X25519 function whose x-only Montgomery ladder Exhibits 1 and 5 follow; Exhibit 5 and the unit tests run its section 5.2 test vectors through this lab's own ladder.
+- **Small-subgroup key recovery.** Chae Hoon Lim, Pil Joong Lee. A Key Recovery Attack on Discrete Log-based Schemes Using a Prime Order Subgroup. Advances in Cryptology – CRYPTO 1997, LNCS 1294, pp. 249–263, 1997. [doi:10.1007/bfb0052240](https://doi.org/10.1007/bfb0052240). A key-recovery attack on discrete-log schemes that work in a prime-order subgroup, the setting of this lab's service; Exhibit 4 shows an on-curve point outside the order-q subgroup that still leaks the secret modulo 4.
+- **Differential fault attacks on elliptic curves.** Ingrid Biehl, Bernd Meyer, Volker Müller. Differential Fault Attacks on Elliptic Curve Cryptosystems. Advances in Cryptology – CRYPTO 2000, pp. 131–146, 2000. [doi:10.1007/3-540-44598-6_8](https://doi.org/10.1007/3-540-44598-6_8). Fault attacks on elliptic-curve cryptosystems, the fault-injection route that Exhibit 3 names as the original way onto other curves; the exhibit replaces the fault with a service that skips its full point check.
+- **Validating elliptic-curve public keys.** Adrian Antipa, Daniel R. L. Brown, Alfred Menezes, René Struik, Scott A. Vanstone. Validation of Elliptic Curve Public Keys. Public Key Cryptography – PKC 2003, pp. 211–223, 2003. [doi:10.1007/3-540-36288-6_16](https://doi.org/10.1007/3-540-36288-6_16). On validating elliptic-curve public keys, the check that the ON setting of Exhibits 2 and 3 makes before every scalar multiplication; switching it OFF is what lets the five chosen points through.
+- **Twist attack on the x-only Montgomery ladder.** Pierre-Alain Fouque, Reynald Lercier, Denis Réal, Frédéric Valette. Fault Attack on Elliptic Curve Montgomery Ladder Implementation. Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC 2008), IEEE, pp. 92–98, 2008. [doi:10.1109/FDTC.2008.15](https://doi.org/10.1109/FDTC.2008.15). Shows that a Montgomery ladder that does not use the y-coordinate can be made to compute on the curve's twist, and recovers the full secret with one or two faults; Exhibit 2 and the Challenge run the same twist idea with chosen points instead of faults.
+- **Invalid-curve attacks on TLS libraries.** Tibor Jager, Jörg Schwenk, Juraj Somorovsky. Practical Invalid Curve Attacks on TLS-ECDH. Computer Security – ESORICS 2015, pp. 407–425, 2015. [doi:10.1007/978-3-319-24174-6_21](https://doi.org/10.1007/978-3-319-24174-6_21). Found the point-membership check missing in widely used libraries, among them Oracle's Java TLS provider and Bouncy Castle, and extracted a TLS server's long-term private key through it: the deployed form of Exhibit 3 with validation OFF.
+- **Curve domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/nist.sp.800-186](https://doi.org/10.6028/nist.sp.800-186). The published curve-domain-parameter reference for comparison with the teaching models.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Point Arithmetic](https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/)
+- [Log Forge](https://systemslibrarian.github.io/crypto-lab-log-forge/)
+- [Curve Lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/)
+- [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/)
+- [Weak Curves](https://systemslibrarian.github.io/crypto-lab-weak-curves/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
 ---
 
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
-## Further reading
-
-<!-- BEGIN GENERATED FURTHER READING -->
-
-- **Curve domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/nist.sp.800-186](https://doi.org/10.6028/nist.sp.800-186). The published curve-domain-parameter reference for comparison with the teaching models.
-
-<!-- END GENERATED FURTHER READING -->
-
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
