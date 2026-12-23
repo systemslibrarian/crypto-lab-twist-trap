@@ -129,12 +129,23 @@
   })();
 </script>
 
+<div class="page-column">
 <main id="app" tabindex="-1">
 <header class="cl-hero" role="group">
   <div class="cl-hero-main"><h1 class="cl-hero-title">Twist Trap</h1><p class="cl-hero-sub">Invalid-curve and twist attacks · RFC 7748</p><p class="cl-hero-desc">Send chosen points to an elliptic-curve key holder and observe which input checks prevent subgroup leakage.</p></div>
   <aside class="cl-hero-why" aria-label="Why it matters"><span class="cl-hero-why-label">WHY IT MATTERS</span><p class="cl-hero-why-text">Static secret keys can leak through answers to points outside the intended group. Validation and cofactor handling serve distinct purposes.</p></aside>
 </header>
 <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+<nav class="exhibit-strip" aria-label="Exhibits">
+  <ol role="list">
+    <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> One ladder, two curves</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Query the quadratic twist</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Change b and recover the full secret</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> An on-curve point can still be too small</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Real curves: public facts, no attack</a></li>
+    <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+  </ol>
+</nav>
 <div id="exhibit"></div>
 </main>
 <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
@@ -172,6 +183,9 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
+<footer class="scripture-footer">
+  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+</footer>
+</div>
 <script type="module" src="/src/main.ts"></script>
 </body></html>
