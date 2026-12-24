@@ -42,7 +42,7 @@ Below, U is the point with x-coordinate u.
 | `oracle.small_log(u, x, order)` | no (free) | the smallest k for which x(k·U) is x, for a point U of exactly this order (at most 2,000,000); 0 when x is `None`; `None` when there is no such k |
 
 Limits in every game: 8 calls to `query` and `query_checked` together, 16 calls to `info` and
-`small_log` together, and 4 seconds on the page. Breaking a rule (a wrong argument, a call too
+`small_log` together, and 4 seconds for your program. Breaking a rule (a wrong argument, a call too
 many, a refused point) ends the game as an error, even when your program catches the error.
 
 ## How to win
@@ -59,6 +59,10 @@ The page accepts both in the same way.
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 When your program wins, change `oracle.query` to `oracle.query_checked` and run it again.
 The first game stops with an error: the service with validation on refuses your first twist point.
 
@@ -69,6 +73,7 @@ The first game stops with an error: the service with validation on refuses your 
 - `oracle.py`: the service, the rules of the game and a separate Python version of the curve
   arithmetic, written for this classroom game only.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions. You do not need to read them.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.
