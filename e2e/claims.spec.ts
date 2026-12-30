@@ -16,15 +16,30 @@ function ladder(k:bigint,u:bigint):bigint|null{
 test('rendered twist residues and recovered scalar independently match the public x',async({page})=>{
  await page.goto('./');await page.locator('#twist-validation').selectOption('off');
  await page.getByRole('button',{name:'Run five twist queries'}).click();const out=page.locator('#twist-out');await expect(out).toContainText('ALARM',{timeout:45000});
- const text=await out.innerText(),rows=[...text.matchAll(/order (\d+): u (\d+) → x (\d+); α ≡ ±(\d+) \(mod (\d+)\)/g)];expect(rows).toHaveLength(5);
+ const text=await out.innerText(),rows=[...text.matchAll(/order (\d+): u (\d+) → x (\d+|O); α ≡ ±(\d+) \(mod (\d+)\)/g)];expect(rows).toHaveLength(5);
  const recovered=BigInt(text.match(/points: (\d+)\. Independently/)![1]);
- for(const row of rows){const order=BigInt(row[1]),u=BigInt(row[2]),answer=BigInt(row[3]),residue=BigInt(row[4]);
+ for(const row of rows){const order=BigInt(row[1]),u=BigInt(row[2]),answer=row[3]==='O'?null:BigInt(row[3]),residue=BigInt(row[4]);
   expect(ladder(recovered,u)).toBe(answer);
   expect([residue,(order-residue)%order]).toContain(recovered%order);
  }
  const publicX=BigInt(text.match(/Bob's public x=(\d+)/)![1]);expect(ladder(recovered,g)).toBe(publicX);
  await page.locator('#twist-validation').selectOption('on');await expect(out).toContainText('Retired');
  await page.getByRole('button',{name:'Send an on-curve order-4 point'}).click();await expect(page.locator('#cofactor-out')).toContainText('ON THE CURVE — AND LEAKING');
+});
+
+test('a secret that is a multiple of 109 is still recovered, from the answer O',async({page})=>{
+ // The page draws α from 8 random bytes n as 2·(n/2 mod (q-1)/2)+1, so n = α-1 fixes α.
+ const alpha=109n*1000001n;
+ await page.addInitScript(bytes=>{
+  const real=crypto.getRandomValues.bind(crypto);
+  crypto.getRandomValues=(array=>{if(array instanceof Uint8Array&&array.length===8){array.set(bytes);return array}return real(array as never)}) as typeof crypto.getRandomValues;
+ },[...Array(8)].map((_,i)=>Number((alpha-1n)>>BigInt(56-8*i)&255n)));
+ await page.goto('./');await page.locator('#twist-validation').selectOption('off');
+ await page.getByRole('button',{name:'Run five twist queries'}).click();const out=page.locator('#twist-out');
+ await expect(out).toContainText('ALARM',{timeout:45000});
+ await expect(out).toContainText(/order 109: u \d+ → x O; α ≡ ±0 \(mod 109\)/);
+ const recovered=BigInt((await out.innerText()).match(/points: (\d+)\. Independently/)![1]);
+ expect(ladder(recovered,g)).toBe(ladder(alpha,g));
 });
 
 test('a nonsquare coordinate can belong to the main curve', async ({ page }) => {

@@ -9,8 +9,8 @@ export function invalidAttack(query:(p:Point)=>Point,publicKey:Point):{rows:Inva
  const rows:InvalidRow[]=[];
  for(const entry of INVALID){
   const fixture=invalidPoint(entry),answer=query(fixture.point);
-  if(!answer)throw new Error('Infinity: no discrete log information for this point');
-  const residue=bsgs(fixture.point,answer,entry.l);
+  // The answer O is information too: α·P = O exactly when α is a multiple of the order of P.
+  const residue=answer===null?0n:bsgs(fixture.point,answer,entry.l);
   if(residue===null)throw new Error('Small-subgroup log failed');
   rows.push({b:entry.b,order:entry.l,point:fixture.point,answer,residue,tried:fixture.tried});
  }

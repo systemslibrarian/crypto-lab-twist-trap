@@ -5,16 +5,21 @@ import {bsgs} from '../dlog/bsgs';
 import {combine} from '../nt/crt';
 import {twistPoint} from './points';
 import {mod} from '../field/fp';
-export type TwistRow={order:bigint;u:bigint;answer:bigint;residue:bigint;tried:number};
+import type {Point} from '../curve/weierstrass';
+export type TwistRow={order:bigint;u:bigint;answer:bigint|null;residue:bigint;tried:number};
+/** The answer O is information too: α·U = O exactly when α is a multiple of the order of U. */
+function residueOf(point:Point,answer:bigint|null,order:bigint):bigint|null{
+ if(answer===null)return 0n;
+ const result=toTwist(answer);
+ if(!result)throw new Error('Answer was not a point on the twist');
+ return bsgs(point,result,order);
+}
 /** Only a query oracle and its public key are visible here. */
 export function twistAttack(query:(u:bigint)=>bigint|null,publicX:bigint):{rows:TwistRow[];candidates:bigint[];matches:bigint[]}{
  const rows:TwistRow[]=[];
  for(const order of TWIST_FACTORS){
   const fixture=twistPoint(order),answer=query(fixture.u);
-  if(answer===null)throw new Error('Infinity: no discrete log information for this point');
-  const result=toTwist(answer);
-  if(!result)throw new Error('Answer was not a point on the twist');
-  const residue=bsgs(fixture.point,result,order);
+  const residue=residueOf(fixture.point,answer,order);
   if(residue===null)throw new Error(`Small-subgroup log failed for order ${order}, input ${fixture.u}, output ${answer}`);
   rows.push({order,u:fixture.u,answer,residue,tried:fixture.tried});
  }

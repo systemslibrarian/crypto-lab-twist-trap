@@ -26,5 +26,12 @@
     "from": "k[0]&=248;",
     "to": "k[0]&=252;",
     "test": "matches both X25519 scalar multiplication vectors"
+  },
+  {
+    "name": "the answer O is read as residue one",
+    "file": "src/attack/twist.ts",
+    "from": "if(answer===null)return 0n;",
+    "to": "if(answer===null)return 1n;",
+    "test": "still recovers alpha when it is a multiple of a small order"
   }
 ]

@@ -45,6 +45,18 @@ describe('real invalid-input attacks and defenses',()=>{
   expect(attacked.rows).toHaveLength(5);expect(attacked.recovered).toBe(alpha);
   expect(checkScalar(attacked.recovered!,held.publicKey)).toBe(true);
  });
+ it('still recovers alpha when it is a multiple of a small order and one answer is O',()=>{
+  for(const order of TWIST_FACTORS){
+   const alpha=order*123457n,broken=new XService(alpha,false);
+   const attacked=twistAttack(u=>broken.query(u),broken.publicKey),row=attacked.rows.find(r=>r.order===order)!;
+   expect(row.answer).toBeNull();expect(row.residue).toBe(0n);expect(attacked.matches).toContain(alpha);
+  }
+  for(const entry of INVALID){
+   const alpha=entry.l*123457n,broken=new FullService(alpha,false);
+   const attacked=invalidAttack(p=>broken.query(p),broken.publicKey),row=attacked.rows.find(r=>r.order===entry.l)!;
+   expect(row.answer).toBeNull();expect(row.residue).toBe(0n);expect(attacked.recovered).toBe(alpha);
+  }
+ },60000);
  it('a canonical on-curve order-four point passes validation but reveals residue without clamping',()=>{
   // q*R is order 4 for an R with a nonzero cofactor component.
   let low:Point=null;for(let u=2n;u<100n;u++)if(onCurve(u)){const candidate=multiply(Q,toMain(u));if(candidate&&multiply(2n,candidate)!==null){low=candidate;break}}
